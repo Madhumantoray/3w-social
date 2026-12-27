@@ -178,16 +178,12 @@ The app starts at `http://localhost:5173`.
 
 ## Screenshots
 
-_Add screenshots of your deployed app here (feed, create post with image, comments, mobile view, login/signup)._
+![Feed: the post composer and an image post](screenshots/feed.png)
 
-<!--
-![Feed](./screenshots/feed.png)
-![Mobile](./screenshots/mobile.png)
--->
+The feed is public, so the [live app](https://3w-social-theta.vercel.app) can be browsed without signing in.
 
 ## Security Checklist
 - `.env` files are gitignored in both root, `backend/`, and `frontend/`.
 - Only `.env.example` templates are committed.
 - CORS is restricted to the configured `CLIENT_URL` origin.
 - Passwords are stored exclusively as bcrypt hashes.
-
