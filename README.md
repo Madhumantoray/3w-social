@@ -178,7 +178,7 @@ The app starts at `http://localhost:5173`.
 
 ## Screenshots
 
-![Feed: the post composer and an image post](screenshots/feed.png)
+<img src="screenshots/feed.png" alt="3w Social feed with the post composer and an image post" width="720">
 
 The feed is public, so the [live app](https://3w-social-theta.vercel.app) can be browsed without signing in.
 
