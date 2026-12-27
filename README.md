@@ -6,8 +6,8 @@ Users can browse the public feed without logging in, create an account or sign i
 
 ## Live Links
 
-- **Frontend (Vercel):** `https://<your-vercel-app>.vercel.app` _(replace after deploying)_
-- **Backend API (Render):** `https://<your-render-service>.onrender.com` _(replace after deploying)_
+- **Frontend (Vercel):** https://3w-social-theta.vercel.app
+- **Backend API (Render):** https://threew-social-api-ehtq.onrender.com
 
 > **Note:** Render's free web service sleeps when idle, so the very first request after inactivity can take **up to ~60 seconds** to wake up. Subsequent requests respond immediately.
 
@@ -190,3 +190,4 @@ _Add screenshots of your deployed app here (feed, create post with image, commen
 - Only `.env.example` templates are committed.
 - CORS is restricted to the configured `CLIENT_URL` origin.
 - Passwords are stored exclusively as bcrypt hashes.
+
