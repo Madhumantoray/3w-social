@@ -1,6 +1,7 @@
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
+const { validatePassword } = require('../lib/password');
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const USERNAME_REGEX = /^[a-zA-Z0-9._-]+$/;
@@ -55,8 +56,12 @@ const signup = async (req, res, next) => {
       return res.status(400).json({ message: 'Please enter a valid email address' });
     }
 
-    if (password.length < 6) {
-      return res.status(400).json({ message: 'Password must be at least 6 characters' });
+    // Length is checked in bytes here, not characters: bcryptjs silently ignores
+    // anything past the 72nd byte, so a longer password would be stored as its
+    // first 72 bytes and any other password sharing that prefix would sign in.
+    const passwordCheck = validatePassword(password);
+    if (!passwordCheck.ok) {
+      return res.status(400).json({ message: passwordCheck.message });
     }
 
     const existingEmail = await User.findOne({ email: rawEmail }).lean();
